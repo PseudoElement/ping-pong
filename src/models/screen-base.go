@@ -4,11 +4,11 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/common"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 )
 
 type ScreenBase struct {
-	injector        appinterfaces.IInjector
+	injector        *injector.Injector
 	textObjectsPool []interfaces.ITextObject
 	imgObjectsPool  []interfaces.IImageObject
 	rectObjectsPool []interfaces.IRectangleObject
@@ -17,7 +17,7 @@ type ScreenBase struct {
 
 var _ interfaces.IScreenBase = (*ScreenBase)(nil)
 
-func NewScreenBase(injector appinterfaces.IInjector) *ScreenBase {
+func NewScreenBase(injector *injector.Injector) *ScreenBase {
 	return &ScreenBase{
 		injector:        injector,
 		textObjectsPool: make([]interfaces.ITextObject, 0),

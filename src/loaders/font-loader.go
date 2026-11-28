@@ -5,14 +5,13 @@ import (
 	sdkconstants "github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
 	"github.com/pseudoelement/ping-pong/src/constants"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
 )
 
 type FontLoader struct {
 	fonts map[sdkconstants.AppFontName]rl.Font
 }
 
-var _ appinterfaces.IFontLoader = (*FontLoader)(nil)
+// var _ appinterfaces.IFontLoader = (*FontLoader)(nil)
 
 func NewFontLoader() *FontLoader {
 	loader := &FontLoader{

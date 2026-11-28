@@ -5,20 +5,21 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/common"
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
+	strategiesifaces "github.com/pseudoelement/ping-pong/src/models/strategies/interfaces"
 )
 
 type ArrowsKeysMovementStrategy struct {
 	target   interfaces.IObjectWithWidthAndHeight
-	injector appinterfaces.IInjector
+	injector *injector.Injector
 	unsubs   []common.UnsubscribeFn
 }
 
-var _ appinterfaces.IMovementStrategy = (*ArrowsKeysMovementStrategy)(nil)
+var _ strategiesifaces.IMovementStrategy = (*ArrowsKeysMovementStrategy)(nil)
 
 func NewArrowsKeysMovementStrategy(
 	target interfaces.IObjectWithWidthAndHeight,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) *ArrowsKeysMovementStrategy {
 	strategy := &ArrowsKeysMovementStrategy{
 		target:   target,

@@ -10,12 +10,13 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 	gameservices "github.com/pseudoelement/ping-pong/src/models/services"
+	strategiesifaces "github.com/pseudoelement/ping-pong/src/models/strategies/interfaces"
 )
 
 type DefaultMovementStrategy struct {
-	injector    appinterfaces.IInjector
+	injector    *injector.Injector
 	gameStorage *gameservices.GameStorage
 
 	unsubs   []common.UnsubscribeFn
@@ -29,14 +30,14 @@ type DefaultMovementStrategy struct {
 	rightPlayer interfaces.IObjectWithWidthAndHeight
 }
 
-var _ appinterfaces.IMovementStrategy = (*DefaultMovementStrategy)(nil)
+var _ strategiesifaces.IMovementStrategy = (*DefaultMovementStrategy)(nil)
 
 func NewDefaultMovementStrategy(
 	ball interfaces.IObjectWithWidthAndHeight,
 	leftPlayer interfaces.IObjectWithWidthAndHeight,
 	rightPlayer interfaces.IObjectWithWidthAndHeight,
 	gameStorage *gameservices.GameStorage,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) *DefaultMovementStrategy {
 	strategy := &DefaultMovementStrategy{
 		injector:    injector,

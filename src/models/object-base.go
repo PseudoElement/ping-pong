@@ -8,11 +8,11 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 )
 
 type BaseObject struct {
-	injector appinterfaces.IInjector
+	injector *injector.Injector
 
 	id       string
 	coords   common.Coords
@@ -32,7 +32,7 @@ type BaseObjectStructParams struct {
 	Id            string
 }
 
-func NewBaseObject(p BaseObjectStructParams, injector appinterfaces.IInjector) *BaseObject {
+func NewBaseObject(p BaseObjectStructParams, injector *injector.Injector) *BaseObject {
 	id := p.Id
 	if id == "" {
 		uid, _ := uuid.NewUUID()
