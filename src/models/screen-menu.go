@@ -10,7 +10,7 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/styles"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
 	"github.com/pseudoelement/ping-pong/src/constants"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 	modelsconstants "github.com/pseudoelement/ping-pong/src/models/constants"
 	"github.com/pseudoelement/ping-pong/src/models/strategies/ball"
 	"github.com/pseudoelement/ping-pong/src/models/strategies/player"
@@ -22,7 +22,7 @@ type ScreenMenu struct {
 
 var _ interfaces.IScreen = (*ScreenMenu)(nil)
 
-func NewScreenMenu(injector appinterfaces.IInjector) *ScreenMenu {
+func NewScreenMenu(injector *injector.Injector) *ScreenMenu {
 	screen := &ScreenMenu{
 		ScreenBase: NewScreenBase(injector),
 	}
@@ -117,7 +117,7 @@ func (sm *ScreenMenu) _init() {
 func _playWithBotBtnEventHandler(
 	mouseEvent sdkconstants.MouseClickEvent,
 	textObj interfaces.ITextObject,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) {
 	mouseCoords := common.Coords{X: mouseEvent.PosX, Y: mouseEvent.PosY}
 	if utils.IsTextObjectHovered(mouseCoords, textObj.Coords(), textObj.Width(), textObj.Height()) {
@@ -130,7 +130,7 @@ func _playWithBotBtnEventHandler(
 func _playWithPlayerBtnEventHandler(
 	mouseEvent sdkconstants.MouseClickEvent,
 	textObj interfaces.ITextObject,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) {
 	mouseCoords := common.Coords{X: mouseEvent.PosX, Y: mouseEvent.PosY}
 	if utils.IsTextObjectHovered(mouseCoords, textObj.Coords(), textObj.Width(), textObj.Height()) {
@@ -179,7 +179,7 @@ func _playWithPlayerBtnEventHandler(
 func _optionsBtnEventHandler(
 	mouseEvent sdkconstants.MouseClickEvent,
 	textObj interfaces.ITextObject,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) {
 	mouseCoords := common.Coords{X: mouseEvent.PosX, Y: mouseEvent.PosY}
 	if utils.IsTextObjectHovered(mouseCoords, textObj.Coords(), textObj.Width(), textObj.Height()) {

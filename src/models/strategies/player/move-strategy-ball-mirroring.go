@@ -4,22 +4,23 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/common"
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
+	strategiesifaces "github.com/pseudoelement/ping-pong/src/models/strategies/interfaces"
 )
 
 type BallMirroringMovementStrategy struct {
 	target   interfaces.IObjectWithWidthAndHeight
 	ball     interfaces.IObjectWithWidthAndHeight
-	injector appinterfaces.IInjector
+	injector *injector.Injector
 	unsubs   []common.UnsubscribeFn
 }
 
-var _ appinterfaces.IMovementStrategy = (*BallMirroringMovementStrategy)(nil)
+var _ strategiesifaces.IMovementStrategy = (*BallMirroringMovementStrategy)(nil)
 
 func NewBallMirroringMovementStrategy(
 	target interfaces.IObjectWithWidthAndHeight,
 	ball interfaces.IObjectWithWidthAndHeight,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) *BallMirroringMovementStrategy {
 	return &BallMirroringMovementStrategy{
 		target:   target,

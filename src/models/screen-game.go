@@ -6,24 +6,25 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/styles"
 	"github.com/pseudoelement/ping-pong/src/constants"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 	modelsconstants "github.com/pseudoelement/ping-pong/src/models/constants"
 	gameservices "github.com/pseudoelement/ping-pong/src/models/services"
+	strategiesifaces "github.com/pseudoelement/ping-pong/src/models/strategies/interfaces"
 )
 
 type ScreenGame struct {
 	*ScreenBase
 
 	gameStorage                 *gameservices.GameStorage
-	leftPlayerMovementStrategy  appinterfaces.IMovementStrategy
-	rightPlayerMovementStrategy appinterfaces.IMovementStrategy
-	ballMovementStrategy        appinterfaces.IMovementStrategy
+	leftPlayerMovementStrategy  strategiesifaces.IMovementStrategy
+	rightPlayerMovementStrategy strategiesifaces.IMovementStrategy
+	ballMovementStrategy        strategiesifaces.IMovementStrategy
 	gameEventEmitter            *common.EventEmitter[any]
 }
 
 var _ interfaces.IScreen = (*ScreenGame)(nil)
 
-func NewScreenGame(injector appinterfaces.IInjector) *ScreenGame {
+func NewScreenGame(injector *injector.Injector) *ScreenGame {
 	screen := &ScreenGame{
 		ScreenBase:  NewScreenBase(injector),
 		gameStorage: gameservices.NewGameStorage(),
@@ -48,9 +49,9 @@ func (sg *ScreenGame) OnDestroy() {
 }
 
 func (sg *ScreenGame) SetMovementStrategies(
-	leftPlayerMovementStrategy appinterfaces.IMovementStrategy,
-	rightPlayerMovementStrategy appinterfaces.IMovementStrategy,
-	ballMovementStrategy appinterfaces.IMovementStrategy,
+	leftPlayerMovementStrategy strategiesifaces.IMovementStrategy,
+	rightPlayerMovementStrategy strategiesifaces.IMovementStrategy,
+	ballMovementStrategy strategiesifaces.IMovementStrategy,
 ) {
 	sg.leftPlayerMovementStrategy = leftPlayerMovementStrategy
 	sg.rightPlayerMovementStrategy = rightPlayerMovementStrategy
@@ -116,7 +117,7 @@ func (sg *ScreenGame) _init() {
 }
 
 func _ballKickedEventHandler(
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) {
 	rl.PlaySound(
 		injector.SoundLoader().GetSound(constants.SoundKick),

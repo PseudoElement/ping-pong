@@ -1,4 +1,4 @@
-package appinterfaces
+package strategiesifaces
 
 import (
 	sdkinterfaces "github.com/pseudoelement/ping-pong/sdk/interfaces"

@@ -14,6 +14,7 @@ import (
 	"github.com/pseudoelement/ping-pong/src/injector"
 	"github.com/pseudoelement/ping-pong/src/loaders"
 	"github.com/pseudoelement/ping-pong/src/models"
+	rendererpkg "github.com/pseudoelement/ping-pong/src/renderer"
 	"github.com/pseudoelement/ping-pong/src/settings"
 )
 
@@ -58,7 +59,7 @@ func (g *Game) Start() {
 	imageLoader := loaders.NewImageLoader(windowWidth, windowHeight)
 	fontLoader := loaders.NewFontLoader()
 	gameSettings := settings.NewGameSettings()
-	renderer := NewRenderer(g.injector)
+	renderer := rendererpkg.NewRenderer(g.injector)
 
 	fontLoader.Load()
 	imageLoader.Load()
@@ -76,7 +77,7 @@ func (g *Game) Start() {
 	g.injector.GameSettings().SetWindowWidth(windowWidth)
 
 	renderer.SetScreen(models.NewScreenMenu(g.injector))
-	renderer.init()
+	renderer.Init()
 
 	var frameCount int32 = 1
 	fpsFn := func() {

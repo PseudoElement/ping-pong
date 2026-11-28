@@ -1,4 +1,4 @@
-package game
+package renderer
 
 import (
 	"cmp"
@@ -10,20 +10,18 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
 	srcconstants "github.com/pseudoelement/ping-pong/src/constants"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
 	"github.com/pseudoelement/ping-pong/src/models"
 	modelsconstants "github.com/pseudoelement/ping-pong/src/models/constants"
 )
 
 type Renderer struct {
-	injector      appinterfaces.IInjector
+	injector      *injector.Injector
 	openedScreen  interfaces.IScreen
 	staticObjects []interfaces.IBaseObject
 }
 
-var _ appinterfaces.IRenderer = (*Renderer)(nil)
-
-func NewRenderer(injector appinterfaces.IInjector) *Renderer {
+func NewRenderer(injector *injector.Injector) *Renderer {
 	return &Renderer{
 		injector:      injector,
 		openedScreen:  nil,
@@ -130,7 +128,7 @@ func (r *Renderer) SetScreen(screen interfaces.IScreen) {
 	r.openedScreen = screen
 }
 
-func (r *Renderer) init() {
+func (r *Renderer) Init() {
 	r._setStaticObjects()
 
 	r.injector.EventManager().

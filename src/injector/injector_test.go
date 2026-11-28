@@ -5,22 +5,20 @@ import (
 
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/src/events"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
 	"github.com/pseudoelement/ping-pong/src/loaders"
 	"github.com/pseudoelement/ping-pong/src/settings"
 )
 
-type testCase[T appinterfaces.IInjector] struct {
+type testCase struct {
 	name  string
-	gotFn func(res T) bool
+	gotFn func(res *Injector) bool
 	want  bool
 }
 
 type TestRenderer struct{}
 
-var _ appinterfaces.IRenderer = (*TestRenderer)(nil)
-
 func (r *TestRenderer) Render()                           {}
+func (r *TestRenderer) Init()                             {}
 func (r *TestRenderer) CurrentScreen() interfaces.IScreen { return nil }
 func (r *TestRenderer) SetScreen(interfaces.IScreen)      {}
 
@@ -34,7 +32,7 @@ func TestInjector(t *testing.T) {
 	inj.SetGameSettings(settings.NewGameSettings())
 	inj.SetRenderer(&TestRenderer{})
 
-	cases := []testCase[*Injector]{
+	cases := []testCase{
 		{
 			name:  "NotNilEventManager",
 			gotFn: func(res *Injector) bool { return res.EventManager() != nil },

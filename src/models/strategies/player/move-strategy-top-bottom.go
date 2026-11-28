@@ -4,7 +4,8 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/common"
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
+	"github.com/pseudoelement/ping-pong/src/injector"
+	strategiesifaces "github.com/pseudoelement/ping-pong/src/models/strategies/interfaces"
 )
 
 type Direction int
@@ -16,16 +17,16 @@ const (
 
 type TopBottomMovementStrategy struct {
 	target    interfaces.IObjectWithWidthAndHeight
-	injector  appinterfaces.IInjector
+	injector  *injector.Injector
 	unsubs    []common.UnsubscribeFn
 	direction Direction
 }
 
-var _ appinterfaces.IMovementStrategy = (*TopBottomMovementStrategy)(nil)
+var _ strategiesifaces.IMovementStrategy = (*TopBottomMovementStrategy)(nil)
 
 func NewTopBottomMovementStrategy(
 	target interfaces.IObjectWithWidthAndHeight,
-	injector appinterfaces.IInjector,
+	injector *injector.Injector,
 ) *TopBottomMovementStrategy {
 	strategy := &TopBottomMovementStrategy{
 		target:    target,

@@ -4,7 +4,6 @@ import (
 	rl "github.com/gen2brain/raylib-go/raylib"
 	"github.com/pseudoelement/ping-pong/sdk/common"
 	"github.com/pseudoelement/ping-pong/sdk/constants"
-	appinterfaces "github.com/pseudoelement/ping-pong/src/interfaces"
 )
 
 type EventManager struct {
@@ -15,8 +14,6 @@ type EventManager struct {
 	bgChangedEventEmitter  *common.EventEmitter[constants.BackgroundChangeEvent]
 	nextFrameEventEmitter  *common.EventEmitter[constants.NextFrameEvent]
 }
-
-var _ appinterfaces.IEventManager = (*EventManager)(nil)
 
 func NewEventManager() *EventManager {
 	rl.GetMouseX()
