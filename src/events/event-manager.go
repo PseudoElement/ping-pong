@@ -10,9 +10,11 @@ type EventManager struct {
 	mouseClickEventEmitter *common.EventEmitter[constants.MouseClickEvent]
 	mouseMoveEventEmitter  *common.EventEmitter[constants.MouseMoveEvent]
 	keyDownEventEmitter    *common.EventEmitter[constants.KeyDownEvent]
+	keyPressedEventEmitter *common.EventEmitter[constants.KeyDownEvent]
 	fpsToggleEventEmitter  *common.EventEmitter[constants.FpsToggleEvent]
 	bgChangedEventEmitter  *common.EventEmitter[constants.BackgroundChangeEvent]
 	nextFrameEventEmitter  *common.EventEmitter[constants.NextFrameEvent]
+	ballMoveEventEmitter   *common.EventEmitter[constants.BallMoveEvent]
 }
 
 func NewEventManager() *EventManager {
@@ -21,9 +23,11 @@ func NewEventManager() *EventManager {
 		mouseClickEventEmitter: common.NewEventEmitter(constants.MouseClickEvent{}),
 		mouseMoveEventEmitter:  common.NewEventEmitter(constants.MouseMoveEvent{}),
 		keyDownEventEmitter:    common.NewEventEmitter(constants.KeyDownEvent{}),
+		keyPressedEventEmitter: common.NewEventEmitter(constants.KeyDownEvent{}),
 		fpsToggleEventEmitter:  common.NewEventEmitter(constants.FpsToggleEvent{}),
 		bgChangedEventEmitter:  common.NewEventEmitter(constants.BackgroundChangeEvent{}),
 		nextFrameEventEmitter:  common.NewEventEmitter(constants.NextFrameEvent{}),
+		ballMoveEventEmitter:   common.NewEventEmitter(constants.BallMoveEvent{}),
 	}
 }
 
@@ -39,6 +43,10 @@ func (em *EventManager) KeyDownEventEmitter() *common.EventEmitter[constants.Key
 	return em.keyDownEventEmitter
 }
 
+func (em *EventManager) KeyPressedEventEmitter() *common.EventEmitter[constants.KeyDownEvent] {
+	return em.keyPressedEventEmitter
+}
+
 func (em *EventManager) FpsToggleEventEmitter() *common.EventEmitter[constants.FpsToggleEvent] {
 	return em.fpsToggleEventEmitter
 }
@@ -49,6 +57,10 @@ func (em *EventManager) BackgroundChangeEventEmitter() *common.EventEmitter[cons
 
 func (em *EventManager) NextFrameEventEmitter() *common.EventEmitter[constants.NextFrameEvent] {
 	return em.nextFrameEventEmitter
+}
+
+func (em *EventManager) BallMoveEventEmitter() *common.EventEmitter[constants.BallMoveEvent] {
+	return em.ballMoveEventEmitter
 }
 
 func (em *EventManager) UseUserInputHandlers() {
@@ -76,6 +88,11 @@ func (em *EventManager) UseUserInputHandlers() {
 	for _, keyCode := range KEY_CODES {
 		if rl.IsKeyDown((keyCode)) {
 			em.keyDownEventEmitter.Emit(constants.KeyDownEvent{
+				KeyCode: keyCode,
+			})
+		}
+		if rl.IsKeyPressed((keyCode)) {
+			em.keyPressedEventEmitter.Emit(constants.KeyDownEvent{
 				KeyCode: keyCode,
 			})
 		}

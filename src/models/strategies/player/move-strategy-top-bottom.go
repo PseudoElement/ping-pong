@@ -18,7 +18,7 @@ const (
 type TopBottomMovementStrategy struct {
 	target    interfaces.IObjectWithWidthAndHeight
 	injector  *injector.Injector
-	unsubs    []common.UnsubscribeFn
+	unsubs    []common.Unsubscriber
 	direction Direction
 }
 
@@ -31,7 +31,7 @@ func NewTopBottomMovementStrategy(
 	strategy := &TopBottomMovementStrategy{
 		target:    target,
 		injector:  injector,
-		unsubs:    make([]common.UnsubscribeFn, 0),
+		unsubs:    make([]common.Unsubscriber, 0),
 		direction: DirectionTop,
 	}
 	return strategy
@@ -42,14 +42,14 @@ func (tbms *TopBottomMovementStrategy) Setup() {
 		NextFrameEventEmitter().
 		Subscribe(func(event constants.NextFrameEvent) {
 			tbms._topBottomEventHandler()
-		})
+		}, "")
 
 	tbms.unsubs = append(tbms.unsubs, keyPressedUnsubFn)
 }
 
 func (tbms *TopBottomMovementStrategy) Stop() {
 	for _, unsub := range tbms.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 

@@ -101,12 +101,12 @@ func (sm *ScreenMenu) _init() {
 			_playWithPlayerBtnEventHandler(event, playWithPlayerBtn, sm.injector)
 			_optionsBtnEventHandler(event, optionsBtn, sm.injector)
 			_exitBtnEventHandler(event, exitBtn)
-		})
+		}, "")
 	mouseMoveEventUnsubFn := sm.injector.EventManager().
 		MouseMoveEventEmitter().
 		Subscribe(func(event sdkconstants.MouseMoveEvent) {
 			_mouseMoveEventHandler(event, sm.textObjectsPool)
-		})
+		}, "")
 
 	sm.appendUnsubs(mouseClickEventUnsubFn, mouseMoveEventUnsubFn)
 

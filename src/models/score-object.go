@@ -18,7 +18,7 @@ type ScoreObject struct {
 	*RectangleObject
 
 	gameStorage *gameservices.GameStorage
-	unsubs      []common.UnsubscribeFn
+	unsubs      []common.Unsubscriber
 }
 
 var _ interfaces.IRectangleObject = (*ScoreObject)(nil)
@@ -42,7 +42,7 @@ func NewScoreObject(
 			},
 			injector,
 		),
-		unsubs:      make([]common.UnsubscribeFn, 0),
+		unsubs:      make([]common.Unsubscriber, 0),
 		gameStorage: gameStorage,
 	}
 	fpsObject._init()
@@ -51,7 +51,7 @@ func NewScoreObject(
 
 func (fo *ScoreObject) OnDestroy() {
 	for _, unsub := range fo.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 
@@ -81,7 +81,7 @@ func (fo *ScoreObject) _init() {
 		GoalEventEmitter().
 		Subscribe(func(score gameservices.Score) {
 			_goalEventHandler(score, scoreTextObj, fo.injector)
-		})
+		}, "")
 
 	styles.StyleTranslate(scoreTextObj, -0.5, -0.5)
 

@@ -16,7 +16,7 @@ import (
 type FpsObject struct {
 	*RectangleObject
 
-	unsubs []common.UnsubscribeFn
+	unsubs []common.Unsubscriber
 }
 
 var _ interfaces.IRectangleObject = (*FpsObject)(nil)
@@ -38,7 +38,7 @@ func NewFpsObject(id string, injector *injector.Injector) *FpsObject {
 			},
 			injector,
 		),
-		unsubs: make([]common.UnsubscribeFn, 0),
+		unsubs: make([]common.Unsubscriber, 0),
 	}
 	fpsObject._init()
 	return fpsObject
@@ -46,7 +46,7 @@ func NewFpsObject(id string, injector *injector.Injector) *FpsObject {
 
 func (fo *FpsObject) OnDestroy() {
 	for _, unsub := range fo.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 
@@ -73,7 +73,7 @@ func (fo *FpsObject) _init() {
 		NextFrameEventEmitter().
 		Subscribe(func(nfe sdkconstants.NextFrameEvent) {
 			fo._nextFrameEventHandler(fpsTextObj)
-		})
+		}, "")
 
 	fo.AppendChild(fpsTextObj)
 	fo.unsubs = append(fo.unsubs, nextFrameUnsubFn)

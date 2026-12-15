@@ -9,6 +9,7 @@ import (
 	"github.com/pseudoelement/ping-pong/sdk/constants"
 	"github.com/pseudoelement/ping-pong/sdk/interfaces"
 	"github.com/pseudoelement/ping-pong/sdk/utils"
+	"github.com/pseudoelement/ping-pong/src/camera"
 	srcconstants "github.com/pseudoelement/ping-pong/src/constants"
 	"github.com/pseudoelement/ping-pong/src/injector"
 	"github.com/pseudoelement/ping-pong/src/models"
@@ -19,6 +20,7 @@ type Renderer struct {
 	injector      *injector.Injector
 	openedScreen  interfaces.IScreen
 	staticObjects []interfaces.IBaseObject
+	camera        *camera.Camera
 }
 
 func NewRenderer(injector *injector.Injector) *Renderer {
@@ -26,12 +28,15 @@ func NewRenderer(injector *injector.Injector) *Renderer {
 		injector:      injector,
 		openedScreen:  nil,
 		staticObjects: make([]interfaces.IBaseObject, 0),
+		camera:        nil,
 	}
 }
 
 func (r *Renderer) Render() {
-	rl.ClearBackground(rl.White)
 	rl.BeginDrawing()
+	rl.ClearBackground(rl.White)
+
+	rl.BeginMode2D(r.camera.RaylibCamera())
 
 	allObjects := make([]interfaces.IBaseObject, 0)
 
@@ -113,8 +118,8 @@ func (r *Renderer) Render() {
 		}
 	}
 
+	rl.EndMode2D()
 	rl.EndDrawing()
-
 }
 
 func (r *Renderer) CurrentScreen() interfaces.IScreen {
@@ -130,22 +135,23 @@ func (r *Renderer) SetScreen(screen interfaces.IScreen) {
 
 func (r *Renderer) Init() {
 	r._setStaticObjects()
+	r.camera = camera.NewCamera(r.injector.GameSettings(), r.injector.EventManager())
 
 	r.injector.EventManager().
 		FpsToggleEventEmitter().
 		Subscribe(func(event constants.FpsToggleEvent) {
 			_fpsToggleEventHandler(event, r)
-		})
+		}, "")
 	r.injector.EventManager().
 		BackgroundChangeEventEmitter().
 		Subscribe(func(event constants.BackgroundChangeEvent) {
 			_backgroundChangeEventHandler(event, r)
-		})
+		}, "")
 	r.injector.EventManager().
 		KeyDownEventEmitter().
 		Subscribe(func(event constants.KeyDownEvent) {
-			_keyDownEventHandler(event, r)
-		})
+			_keyDownEventHandler(event, r, r.camera)
+		}, "")
 }
 
 func (r *Renderer) _setStaticObjects() {
@@ -213,9 +219,10 @@ func _backgroundChangeEventHandler(
 func _keyDownEventHandler(
 	event constants.KeyDownEvent,
 	renderer *Renderer,
+	camera *camera.Camera,
 ) {
 	if event.KeyCode == rl.KeyEscape {
-		renderer.openedScreen.OnDestroy()
 		renderer.SetScreen(models.NewScreenMenu(renderer.injector))
+		camera.Reset()
 	}
 }

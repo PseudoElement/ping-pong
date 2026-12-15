@@ -1,11 +1,14 @@
 package common
 
-type UnsubscribeFn func()
+type Unsubscriber struct {
+	Unsubscribe func()
+	Name        string
+}
 
 type Subscriber[T any] struct {
-	unsubscribe UnsubscribeFn
-	callback    func(T)
-	idx         int16
+	unsubscriber Unsubscriber
+	callback     func(T)
+	idx          int16
 }
 
 type EventEmitter[T any] struct {
@@ -32,22 +35,25 @@ func (s *EventEmitter[T]) Emit(value T) {
 	}
 }
 
-func (s *EventEmitter[T]) Subscribe(callback func(T)) UnsubscribeFn {
+func (s *EventEmitter[T]) Subscribe(callback func(T), name string) Unsubscriber {
 	counter := s.counter
 	sub := Subscriber[T]{
 		idx:      counter,
 		callback: callback,
-		unsubscribe: func() {
-			filteredSubs := make([]Subscriber[T], 0, len(s.subs))
-			for _, sub := range s.subs {
-				if sub.idx != counter {
-					filteredSubs = append(filteredSubs, sub)
+		unsubscriber: Unsubscriber{
+			Name: name,
+			Unsubscribe: func() {
+				filteredSubs := make([]Subscriber[T], 0, len(s.subs))
+				for _, sub := range s.subs {
+					if sub.idx != counter {
+						filteredSubs = append(filteredSubs, sub)
+					}
 				}
-			}
-			s.subs = filteredSubs
+				s.subs = filteredSubs
+			},
 		},
 	}
 	s.subs = append(s.subs, sub)
 	s.counter++
-	return sub.unsubscribe
+	return sub.unsubscriber
 }

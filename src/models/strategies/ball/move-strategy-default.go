@@ -19,7 +19,7 @@ type DefaultMovementStrategy struct {
 	injector    *injector.Injector
 	gameStorage *gameservices.GameStorage
 
-	unsubs   []common.UnsubscribeFn
+	unsubs   []common.Unsubscriber
 	velocity common.Coords
 
 	stopBall                bool
@@ -42,7 +42,7 @@ func NewDefaultMovementStrategy(
 	strategy := &DefaultMovementStrategy{
 		injector:    injector,
 		gameStorage: gameStorage,
-		unsubs:      make([]common.UnsubscribeFn, 0),
+		unsubs:      make([]common.Unsubscriber, 0),
 		velocity:    _randomizeVelocity(injector.GameSettings().BallVelocity()),
 		stopBall:    true,
 		ball:        ball,
@@ -62,14 +62,14 @@ func (dms *DefaultMovementStrategy) Setup() {
 		NextFrameEventEmitter().
 		Subscribe(func(event constants.NextFrameEvent) {
 			dms._defaultMovementEventHandler()
-		})
+		}, "")
 
 	dms.unsubs = append(dms.unsubs, keyPressedUnsubFn)
 }
 
 func (dms *DefaultMovementStrategy) Stop() {
 	for _, unsub := range dms.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 
@@ -83,6 +83,15 @@ func (dms *DefaultMovementStrategy) _defaultMovementEventHandler() {
 	if dms.stopBall {
 		return
 	}
+
+	defer func() {
+		dms.injector.EventManager().BallMoveEventEmitter().Emit(constants.BallMoveEvent{
+			PosX:       dms.ball.Coords().X,
+			PosY:       dms.ball.Coords().Y,
+			BallWidht:  dms.ball.Width(),
+			BallHeight: dms.ball.Height(),
+		})
+	}()
 
 	windowWidth := dms.injector.GameSettings().WindowWidth()
 	windowHeight := dms.injector.GameSettings().WindowHeight()
@@ -172,6 +181,8 @@ func (dms *DefaultMovementStrategy) _defaultMovementEventHandler() {
 	}
 }
 
+/*--------------------------------------------------------------------RANDOMIZE FUNCS---------------------------------------------------------------- */
+
 func _randomizeVelocity(baseVelocity common.Coords) common.Coords {
 	var velocity common.Coords
 	randY := rand.Intn(2)
@@ -239,3 +250,5 @@ func _randomizeVelocityRightDirection(baseVelocity common.Coords) common.Coords 
 
 	return velocity
 }
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------- */

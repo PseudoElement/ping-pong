@@ -12,7 +12,7 @@ import (
 type WasdKeysMovementStrategy struct {
 	target   interfaces.IObjectWithWidthAndHeight
 	injector *injector.Injector
-	unsubs   []common.UnsubscribeFn
+	unsubs   []common.Unsubscriber
 }
 
 var _ strategiesifaces.IMovementStrategy = (*WasdKeysMovementStrategy)(nil)
@@ -24,7 +24,7 @@ func NewWasdKeysMovementStrategy(
 	strategy := &WasdKeysMovementStrategy{
 		target:   target,
 		injector: injector,
-		unsubs:   make([]common.UnsubscribeFn, 0),
+		unsubs:   make([]common.Unsubscriber, 0),
 	}
 	return strategy
 }
@@ -34,14 +34,14 @@ func (wkms *WasdKeysMovementStrategy) Setup() {
 		KeyDownEventEmitter().
 		Subscribe(func(event constants.KeyDownEvent) {
 			wkms._wasdPressedEventHandler(event, wkms.target)
-		})
+		}, "")
 
 	wkms.unsubs = append(wkms.unsubs, keyPressedUnsubFn)
 }
 
 func (wkms *WasdKeysMovementStrategy) Stop() {
 	for _, unsub := range wkms.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 

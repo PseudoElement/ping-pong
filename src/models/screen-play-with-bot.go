@@ -77,12 +77,12 @@ func (sm *ScreenPlayWithBot) _init() {
 		Subscribe(func(event sdkconstants.MouseClickEvent) {
 			_playWithEasyBotBtnEventHandler(event, playWithEasyBotBtn, sm.injector)
 			_playWithProBotBtnEventHandler(event, playWithProBotBtn, sm.injector)
-		})
+		}, "")
 	mouseMoveEventUnsubFn := sm.injector.EventManager().
 		MouseMoveEventEmitter().
 		Subscribe(func(event sdkconstants.MouseMoveEvent) {
 			_mouseMoveEventHandler(event, sm.textObjectsPool)
-		})
+		}, "")
 
 	sm.appendUnsubs(mouseClickEventUnsubFn, mouseMoveEventUnsubFn)
 

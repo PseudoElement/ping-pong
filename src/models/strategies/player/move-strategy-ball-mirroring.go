@@ -12,7 +12,7 @@ type BallMirroringMovementStrategy struct {
 	target   interfaces.IObjectWithWidthAndHeight
 	ball     interfaces.IObjectWithWidthAndHeight
 	injector *injector.Injector
-	unsubs   []common.UnsubscribeFn
+	unsubs   []common.Unsubscriber
 }
 
 var _ strategiesifaces.IMovementStrategy = (*BallMirroringMovementStrategy)(nil)
@@ -34,14 +34,14 @@ func (bmms *BallMirroringMovementStrategy) Setup() {
 		NextFrameEventEmitter().
 		Subscribe(func(event constants.NextFrameEvent) {
 			bmms._nextFrameEventHandler()
-		})
+		}, "")
 
 	bmms.unsubs = append(bmms.unsubs, keyPressedUnsubFn)
 }
 
 func (bmms *BallMirroringMovementStrategy) Stop() {
 	for _, unsub := range bmms.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 

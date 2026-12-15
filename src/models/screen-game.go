@@ -107,7 +107,7 @@ func (sg *ScreenGame) _init() {
 		BallKickedEventEmitter().
 		Subscribe(func(s struct{}) {
 			_ballKickedEventHandler(sg.injector)
-		})
+		}, "")
 
 	sg.appendRectObjects(scoreObj)
 	sg.appendImageObjects(leftPlayerObj, rightPlayerObj, ballObj)

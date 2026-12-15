@@ -28,3 +28,10 @@ type BackgroundChangeEvent struct {
 	Name string
 	Href string
 }
+
+type BallMoveEvent struct {
+	PosX       int32
+	PosY       int32
+	BallWidht  int32
+	BallHeight int32
+}

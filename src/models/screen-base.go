@@ -12,7 +12,7 @@ type ScreenBase struct {
 	textObjectsPool []interfaces.ITextObject
 	imgObjectsPool  []interfaces.IImageObject
 	rectObjectsPool []interfaces.IRectangleObject
-	unsubs          []common.UnsubscribeFn
+	unsubs          []common.Unsubscriber
 }
 
 var _ interfaces.IScreenBase = (*ScreenBase)(nil)
@@ -22,7 +22,7 @@ func NewScreenBase(injector *injector.Injector) *ScreenBase {
 		injector:        injector,
 		textObjectsPool: make([]interfaces.ITextObject, 0),
 		imgObjectsPool:  make([]interfaces.IImageObject, 0),
-		unsubs:          make([]common.UnsubscribeFn, 0),
+		unsubs:          make([]common.Unsubscriber, 0),
 	}
 }
 
@@ -50,7 +50,7 @@ func (sg *ScreenBase) appendRectObjects(objects ...interfaces.IRectangleObject) 
 	sg.rectObjectsPool = append(sg.rectObjectsPool, objects...)
 }
 
-func (sg *ScreenBase) appendUnsubs(unsubFns ...common.UnsubscribeFn) {
+func (sg *ScreenBase) appendUnsubs(unsubFns ...common.Unsubscriber) {
 	sg.unsubs = append(sg.unsubs, unsubFns...)
 }
 
@@ -59,7 +59,7 @@ func (sg *ScreenBase) appendUnsubs(unsubFns ...common.UnsubscribeFn) {
  */
 func (sg *ScreenBase) onDestroyBase() {
 	for _, unsubFn := range sg.unsubs {
-		unsubFn()
+		unsubFn.Unsubscribe()
 	}
 
 	utils.ForEachInScreen(sg, func(child interfaces.IBaseObject) {

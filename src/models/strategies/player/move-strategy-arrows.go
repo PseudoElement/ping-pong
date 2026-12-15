@@ -12,7 +12,7 @@ import (
 type ArrowsKeysMovementStrategy struct {
 	target   interfaces.IObjectWithWidthAndHeight
 	injector *injector.Injector
-	unsubs   []common.UnsubscribeFn
+	unsubs   []common.Unsubscriber
 }
 
 var _ strategiesifaces.IMovementStrategy = (*ArrowsKeysMovementStrategy)(nil)
@@ -24,7 +24,7 @@ func NewArrowsKeysMovementStrategy(
 	strategy := &ArrowsKeysMovementStrategy{
 		target:   target,
 		injector: injector,
-		unsubs:   make([]common.UnsubscribeFn, 0),
+		unsubs:   make([]common.Unsubscriber, 0),
 	}
 	return strategy
 }
@@ -34,14 +34,14 @@ func (akms *ArrowsKeysMovementStrategy) Setup() {
 		KeyDownEventEmitter().
 		Subscribe(func(event constants.KeyDownEvent) {
 			akms._arrowPressedEventHandler(event, akms.target)
-		})
+		}, "")
 
 	akms.unsubs = append(akms.unsubs, keyPressedUnsubFn)
 }
 
 func (akms *ArrowsKeysMovementStrategy) Stop() {
 	for _, unsub := range akms.unsubs {
-		unsub()
+		unsub.Unsubscribe()
 	}
 }
 

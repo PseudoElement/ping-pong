@@ -104,12 +104,12 @@ func (so *ScreenOptions) _init() {
 			_changeBackgroundBtnEventHandler(event, changeBackgroundBtn, so.injector, so)
 			_changeVelocityBtnEventHandler(event, changeBallVelocityBtn, so.injector)
 			_backBtnEventHandler(event, backBtn, so.injector)
-		})
+		}, "")
 	mouseMoveEventUnsubFn := so.injector.EventManager().
 		MouseMoveEventEmitter().
 		Subscribe(func(event sdkconstants.MouseMoveEvent) {
 			_mouseMoveEventHandler(event, so.textObjectsPool)
-		})
+		}, "")
 
 	so.appendUnsubs(mouseClickEventUnsubFn, mouseMoveEventUnsubFn)
 
